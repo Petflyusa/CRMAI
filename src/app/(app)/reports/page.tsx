@@ -94,7 +94,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: SP }
         </Kpi>
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-2 print:grid-cols-1">
+      <div className="mt-5 grid gap-5 xl:grid-cols-2 print:grid-cols-1 [&>*]:min-w-0">
         <BucketTable title="按服务" rows={r.byService} show={show} display={display} />
         <BucketTable title="按门店" rows={r.byStore} show={show} display={display} />
         <BucketTable title="按联系方式" rows={r.byContact} show={show} display={display} />
