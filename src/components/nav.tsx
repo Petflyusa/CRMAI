@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const ITEMS = [
   { href: "/", label: "概览" },
   { href: "/members", label: "会员" },
+  { href: "/reports", label: "报告" },
   { href: "/stores", label: "门店" },
   { href: "/services", label: "服务" },
   { href: "/rates", label: "汇率" },

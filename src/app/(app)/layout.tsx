@@ -10,8 +10,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const [fx, display] = await Promise.all([getRates(), getDisplayCurrency()]);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[232px_1fr]">
-      <aside className="border-b border-line bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r lg:border-b-0">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[232px_1fr] print:block">
+      <aside className="print:hidden border-b border-line bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between px-5 py-4 lg:py-6">
           <Link href="/" className="num text-[13px] font-semibold tracking-[0.18em]">
             CRMAI
@@ -42,7 +42,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </form>
         </div>
       </aside>
-      <main className="min-w-0 px-4 py-6 sm:px-8 lg:px-10 lg:py-9">
+      <main className="min-w-0 px-4 py-6 sm:px-8 lg:px-10 lg:py-9 print:p-0">
         <div className="mx-auto max-w-[1180px]">{children}</div>
       </main>
     </div>
