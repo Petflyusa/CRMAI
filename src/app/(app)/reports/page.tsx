@@ -9,7 +9,7 @@ import { getRates } from "@/lib/fx";
 import { getDisplayCurrency } from "@/lib/prefs";
 import { buildReport, PRESETS, resolvePeriod, type Bucket } from "@/lib/report";
 
-export const metadata = { title: "报告 · CRMAI" };
+export const metadata = { title: "报告" };
 
 type SP = Promise<{ preset?: string; from?: string; to?: string }>;
 
@@ -104,7 +104,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: SP }
           {r.currencies.length === 0 ? (
             <Empty title="期间内没有付款" />
           ) : (
-            <table className="data-table">
+            <div className="overflow-x-auto">
+            <table className="data-table min-w-[400px]">
               <thead>
                 <tr>
                   <th>币种</th>
@@ -128,6 +129,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: SP }
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </section>
       </div>
@@ -280,7 +282,8 @@ function BucketTable({
       {rows.length === 0 ? (
         <Empty title="期间内没有付款" />
       ) : (
-        <table className="data-table">
+        <div className="overflow-x-auto">
+        <table className="data-table min-w-[440px]">
           <thead>
             <tr>
               <th>名称</th>
@@ -311,6 +314,7 @@ function BucketTable({
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   );
